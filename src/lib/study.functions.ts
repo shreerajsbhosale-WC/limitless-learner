@@ -69,11 +69,8 @@ export const generateStudyMaterials = createServerFn({ method: "POST" })
     if (!overrideSecret || overrideSecret.length < 32) throw new Error("Screening service is not configured.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { getRequestHeader } = await import("@tanstack/react-start/server");
-    const { redeemTextOverride, resolveActorId, screenTextContent, verifyPdfReceipt } = await import("@/lib/screening.server");
+    const { consumePdfReceipt, redeemTextOverride, resolveActorId, screenTextContent } = await import("@/lib/screening.server");
     const actorId = await resolveActorId(supabaseAdmin, getRequestHeader("authorization"), getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for") ?? "", overrideSecret);
-    if (data.sourceLabel?.startsWith("PDF:") && (!data.pdfReceipt || !await verifyPdfReceipt(data.pdfReceipt, actorId, overrideSecret))) {
-      throw new Error("This PDF has not passed the file safety check. Upload it again to continue.");
-    }
     if (data.screeningToken) {
       const redeemed = await redeemTextOverride(supabaseAdmin, actorId, data.text, data.screeningToken, overrideSecret);
       if (!redeemed) throw new Error("This approval is no longer valid. Check the source text again to request a new review.");
@@ -83,6 +80,9 @@ export const generateStudyMaterials = createServerFn({ method: "POST" })
         if (screening.status === "approved") throw new Error("Approved text must be resubmitted from the review message.");
         throw new Error(screening.status === "pending_review" ? "This source is waiting for review." : screening.status === "denied" ? "A reviewer declined this source." : "This source needs review before a study kit can be generated.");
       }
+    }
+    if (data.sourceLabel?.startsWith("PDF:") && (!data.pdfReceipt || !await consumePdfReceipt(supabaseAdmin, data.pdfReceipt, actorId, data.text, overrideSecret))) {
+      throw new Error("This PDF screening receipt has expired or was already used. Upload it again to continue.");
     }
     // Reachable without an account (guests may generate but not save), so the
     // per-visitor limiter is what protects the AI budget here.
