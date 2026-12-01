@@ -22,6 +22,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -46,6 +47,7 @@ export type Database = {
           minutes: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
@@ -71,6 +73,7 @@ export type Database = {
           user_id: string
           xp_contributed: number
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           id?: string
@@ -105,6 +108,7 @@ export type Database = {
           log_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           habit_id: string
@@ -139,6 +143,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -167,6 +172,7 @@ export type Database = {
           ip_hash: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           count?: number
@@ -186,7 +192,7 @@ export type Database = {
       override_audit: {
         Row: {
           case_id: string
-          data: Json
+          data: NonNullable<Json>
           hash: string
           prev_hash: string
           seq: number
@@ -194,9 +200,10 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           case_id?: string
-          data?: Json
+          data?: NonNullable<Json>
           hash: string
           prev_hash: string
           seq?: number
@@ -206,7 +213,7 @@ export type Database = {
         }
         Update: {
           case_id?: string
-          data?: Json
+          data?: NonNullable<Json>
           hash?: string
           prev_hash?: string
           seq?: number
@@ -225,6 +232,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -251,6 +259,7 @@ export type Database = {
           user_id: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           count?: number
@@ -288,6 +297,7 @@ export type Database = {
           user_id: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           appealed_at?: string | null
           approval?: Json | null
@@ -341,6 +351,7 @@ export type Database = {
           source_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           consumed_at?: string | null
           created_at?: string
@@ -371,6 +382,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -391,15 +403,16 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          materials: Json
+          materials: NonNullable<Json>
           source_type: string
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          materials: Json
+          materials: NonNullable<Json>
           source_type?: string
           title: string
           user_id: string
@@ -407,7 +420,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          materials?: Json
+          materials?: NonNullable<Json>
           source_type?: string
           title?: string
           user_id?: string
@@ -421,6 +434,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -502,7 +516,7 @@ export type Database = {
         Args: { _group_id: string; _user_id: string }
         Returns: number
       }
-      verify_override_audit: { Args: never; Returns: Json }
+      verify_override_audit: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       [_ in never]: never
