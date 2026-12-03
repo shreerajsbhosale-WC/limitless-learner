@@ -1,9 +1,9 @@
 # Roadmap
 
-## Screening, appeals, and reviewer queue — in progress
+## Screening, appeals, and reviewer queue — complete
 - [x] Port text screening and PDF active-content scanning modules
-- [ ] Add private screening cases, reviewer roles, append-only audit, and atomic redemption
-- [ ] Enforce screening for uploaded PDFs, source text, generated materials, and saved kits
-- [ ] Add student appeals and protected reviewer queue/audit screens
-- [ ] Add reviewer role for the selected account
-- [ ] Run screening tests and verify clean and blocked uploads end to end
+- [x] Add private screening cases, reviewer roles, append-only audit, and atomic redemption
+- [x] Enforce screening for uploaded PDFs, source text, generated materials, and saved kits
+- [x] Add student appeals and protected reviewer queue/audit screens
+- [x] Add reviewer role for the selected account
+- [x] Run screening tests and verify clean and blocked uploads end to end
